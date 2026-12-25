@@ -24,12 +24,19 @@
   --grain1:rgba(255,255,255,.022); --grain2:rgba(0,0,0,.16);
   --stage:radial-gradient(ellipse at 38% 28%,#6B4A28 0%,#4A3218 55%,#33220F 100%);
   --stage-line:rgba(0,0,0,.13);
+  /* v6.2 พื้นกระดาน: --mat พื้นแผ่นกระดาน --mat-edge ขอบกรอบ --road แถบทางเดินที่พิมพ์ใต้ช่อง
+     --b3-kind บอกกระดาน 3 มิติว่าจะวาดลายพื้นผิวแบบไหน (wood steel jungle slate paper) */
+  --mat:#6A4826; --mat-edge:#2A1A0B; --road:rgba(20,10,2,.28); --road-line:rgba(242,231,210,.16);
+  --hz-a:#D8A72B; --hz-b:#1F1409; --glow:rgba(255,214,140,.10);
+  --b3-kind:wood; --b3-bg1:#4A3218; --b3-bg2:#140C05;
   --sans:'IBM Plex Sans Thai',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html[data-theme="steel"]{
+  --wood:#3A424B; --wood-dark:#101317; --mat:#353D46; --mat-edge:#0B0E11; --road:rgba(0,0,0,.30); --road-line:rgba(232,237,242,.14);
+  --hz-a:#D8A72B; --hz-b:#111418; --glow:rgba(170,200,230,.08); --b3-kind:steel; --b3-bg1:#2E353D; --b3-bg2:#090B0E;
   --paper:#161A1F; --paper-2:#242A31; --paper-3:#2E353D;
   --ink:#E8EDF2; --ink-2:#A9B4BF; --ink-3:#7C8894; --rule:#46515C;
   --tile:#2E343B; --tile-line:#5A6773; --plank:#39414A; --tie:#4A545F; --rail:#B7C2CC;
@@ -44,6 +51,8 @@ html[data-theme="steel"]{
   --gold-a:#E4B63C; --gold-b:#B7871A; --emboss:rgba(255,255,255,.08); --shade:rgba(0,0,0,.4);
 }
 html[data-theme="jungle"]{
+  --wood:#33452A; --wood-dark:#0E140B; --mat:#2F4026; --mat-edge:#0B1007; --road:rgba(10,14,4,.34); --road-line:rgba(235,240,228,.13);
+  --hz-a:#C9B23A; --hz-b:#101509; --glow:rgba(190,230,140,.08); --b3-kind:jungle; --b3-bg1:#2B3A22; --b3-bg2:#070A05;
   --paper:#161C13; --paper-2:#26301F; --paper-3:#313D28;
   --ink:#EBF0E4; --ink-2:#AEBBA0; --ink-3:#84907A; --rule:#4C5B41;
   --tile:#2C3A26; --tile-line:#5C7150; --plank:#3A4A31; --tie:#4E6042; --rail:#A9B79C;
@@ -58,6 +67,8 @@ html[data-theme="jungle"]{
   --gold-a:#E4B63C; --gold-b:#B7871A; --emboss:rgba(255,255,255,.07); --shade:rgba(0,0,0,.38);
 }
 html[data-theme="slate"]{
+  --wood:#3A3A42; --wood-dark:#101013; --mat:#34343C; --mat-edge:#0C0C0F; --road:rgba(0,0,0,.30); --road-line:rgba(236,236,240,.13);
+  --hz-a:#D8A72B; --hz-b:#111114; --glow:rgba(200,200,230,.07); --b3-kind:slate; --b3-bg1:#303038; --b3-bg2:#08080A;
   --paper:#17171B; --paper-2:#26262C; --paper-3:#303038;
   --ink:#ECECF0; --ink-2:#ADADB8; --ink-3:#82828E; --rule:#4A4A55;
   --tile:#33333A; --tile-line:#5E5E6A; --plank:#3C3C45; --tie:#4C4C57; --rail:#BCBCC8;
@@ -73,6 +84,8 @@ html[data-theme="slate"]{
 }
 /* ธีมเดียวที่พื้นสว่าง จึงต้องสลับไปใช้ชุดสีผู้เล่นอีกชุดด้วย */
 html[data-theme="paper"]{
+  --wood:#E9E4CF; --wood-dark:#B9AE8E; --mat:#EEEADA; --mat-edge:#8A7F60; --road:rgba(120,100,50,.13); --road-line:rgba(60,50,20,.22);
+  --hz-a:#C79A22; --hz-b:#3A3424; --glow:rgba(255,255,255,.35); --b3-kind:paper; --b3-bg1:#F2EEE0; --b3-bg2:#BDB497;
   --paper:#D9D5C3; --paper-2:#E6E3D6; --paper-3:#CFCAB4;
   --ink:#1B1F1A; --ink-2:#4E5344; --ink-3:#5E6252; --rule:#A9A48A;
   --brass:#7A5A0C; --brass-dark:#5C4406; --blood:#9E2B24; --heal:#3F7A4A; --cache:#F0E0AC;
@@ -361,7 +374,7 @@ h1{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:.22em;m
   .netcode{font-size:18px;letter-spacing:.2em}
 }
 
-.stage{position:relative;padding:14px;display:flex;justify-content:center;
+.stage{position:relative;padding:14px;display:flex;justify-content:center;box-shadow:inset 0 0 70px var(--shade);
   background:var(--stage);
   background-image:var(--stage),
     repeating-linear-gradient(88deg,var(--stage-line) 0 1px,transparent 1px 19px);
@@ -375,8 +388,24 @@ svg#board{width:100%;height:auto;max-width:560px;display:block}
   background:rgba(20,13,7,.72);padding:4px 8px;border-radius:4px;pointer-events:none;width:max-content;max-width:calc(100% - 64px);transition:opacity .4s}
 .b3hint.gone{opacity:0}
 .hud.nodice .dice{display:none}
-@media(max-width:640px){.board3d{aspect-ratio:1/1.12}}
-.tile{fill:var(--tile);stroke:var(--tile-line);stroke-width:1}
+/* v6.2 จอแคบ: วงกลมกับหลายเหลี่ยมเกือบจัตุรัสพอ ไม่เหลือที่ว่างใต้กระดาน แบบรถไฟยาวกว่าจึงสูงกว่า */
+@media(max-width:640px){.board3d{aspect-ratio:1/1.02}.board3d.tall{aspect-ratio:1/1.12}}
+.tile{fill:var(--tile);stroke:var(--tile-line);stroke-width:1.2}
+.tshadow{fill:#000;opacity:.32}
+.thi{fill:url(#tileHi);pointer-events:none}
+.tstart{opacity:.26;pointer-events:none}
+/* v6.2 แผ่นกระดาน SVG */
+.matshadow{fill:#000;opacity:.28}
+.matside{fill:var(--mat-edge);filter:brightness(.7)}
+.matedge{fill:var(--mat-edge);stroke:var(--emboss);stroke-width:1}
+.matface{fill:var(--mat);stroke:rgba(0,0,0,.35);stroke-width:1.2}
+.glow0{stop-color:var(--glow)}
+.glow1{stop-color:var(--glow);stop-opacity:0}
+.hzband{fill:none;stroke:url(#hzPat);stroke-width:5;opacity:.6}
+.hza{fill:var(--hz-a)} .hzb{fill:var(--hz-b)}
+.rivet{fill:var(--rail);stroke:var(--outline);stroke-width:1.2;opacity:.9}
+.emblem{fill:none;stroke:var(--road-line);stroke-width:1.6}
+.road{fill:none;stroke:var(--road);stroke-linejoin:round}
 .tile.start{stroke-width:2.5}
 .tile.cache{fill:var(--cache);stroke:var(--brass);stroke-dasharray:3 2.5}
 .basebox{fill:none;stroke-width:1.6;stroke-dasharray:3.5 2.5;opacity:.9}
@@ -2530,7 +2559,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
   if (typeof module !== 'undefined' && module.exports) module.exports = root.Net;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
-/* สนามทุ่นระเบิด - กระดาน 3 มิติ (v6)
+/* สนามทุ่นระเบิด - กระดาน 3 มิติ (v6, หน้าตาใหม่ v6.2: พื้นผิวตามธีม พื้นหลังไล่สี บ้านมีธง ลูกเต๋าขอบมน)
    ชั้นวาดอีกชุดหนึ่งที่ใช้แทน SVG ได้ ไม่รู้จักกติกาเลย อ่าน state แล้ววาดอย่างเดียว
    ตำแหน่งช่องมาจาก Geom.layout ตัวเดียวกับ SVG จึงตรงกันทุกรูปทรง
    Three.js โหลดตอนต้องใช้เท่านั้น (เหมือน PeerJS) ไฟล์จึงยังเปิดแบบออฟไลน์ได้ด้วยมุมมอง SVG
@@ -2583,7 +2612,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
   }
 
   /* ---------- สถานะของฉาก ---------- */
-  var host = null, renderer = null, scene, camera, controls, raycaster, pointer;
+  var host = null, renderer = null, scene, camera, controls, raycaster, pointer, hemi;
   var boardG, dynG, tokG, pickG, fxG, dice = [];
   var ctx = null, S = null, L = null, tileR = 0.5;
   var tokens = {}, pickHits = [], anims = [], shake = 0, camMode = 'tilt';
@@ -2621,7 +2650,8 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     el.addEventListener('wheel', function (e) { if (!engaged && !e.ctrlKey) e.stopPropagation(); }, true);
     el.addEventListener('pointerleave', function () { engaged = false; });
 
-    scene.add(new T.HemisphereLight(0xffe9c4, 0x2a1a0c, 0.6));
+    hemi = new T.HemisphereLight(0xffe9c4, 0x2a1a0c, 0.6); scene.add(hemi);
+    var rim = new T.DirectionalLight(0xcfe0ff, 0.35); rim.position.set(6, 9, -14); scene.add(rim);
     var sun = new T.DirectionalLight(0xfff1d6, 1.1);
     sun.position.set(-8, 20, 10); sun.castShadow = true;
     var big = (root.innerWidth || 1024) >= 700;   /* มือถือใช้เงาความละเอียดต่ำลง ประหยัดแรงเครื่อง */
@@ -2741,6 +2771,201 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     s.scale.set(sx, sy || sx, 1); return s;
   }
 
+  /* ---------- v6.2 ชิ้นส่วนที่ทำให้กระดานสวยขึ้น ---------- */
+  /* ขอบเขตแผ่นกระดาน: ครอบช่อง บ้าน และที่วางลูกเต๋า (แบบรถไฟวางลูกเต๋าที่ขอบหน้า) */
+  function bounds() {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, m = L.tileR * 2.4 + 46;
+    L.pts.forEach(function (p) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+    x0 -= m; y0 -= m; x1 += m; y1 += m;
+    if (S.rules.shape === 'snake') y1 = Math.max(y1, L.H + 1.6 * SC);
+    var w = (x1 - x0) / SC, h = (y1 - y0) / SC;
+    return { w: w, h: h, cz: ((y0 + y1) / 2 - L.H / 2) / SC, cx: ((x0 + x1) / 2 - L.W / 2) / SC, x0: x0, y0: y0 };
+  }
+  function bgTex(c1, c2) {
+    var c = document.createElement('canvas'); c.width = 16; c.height = 256;
+    var g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, c2); gr.addColorStop(0.55, c1); gr.addColorStop(1, c2);
+    g.fillStyle = gr; g.fillRect(0, 0, 16, 256);
+    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
+  }
+  function blobTex() {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(0.55, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    return new T.CanvasTexture(c);
+  }
+  /* แผ่นสี่เหลี่ยมมุมมนมีขอบลบเหลี่ยม ใช้เป็นกรอบกระดาน */
+  function roundSlab(w, h, r, d) {
+    var s = new T.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    var g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 3, curveSegments: 10 });
+    g.rotateX(-Math.PI / 2);
+    return g;
+  }
+  /* ช่องเป็นแผ่นกลมขอบมน (กลึงจากเส้นโปรไฟล์) แทนทรงกระบอกเหลี่ยม ๆ */
+  function tileGeo() {
+    var r = tileR * 0.9, pts = [[0, -0.08], [r, -0.08], [r, 0.03], [r * 0.985, 0.06], [r * 0.95, 0.08], [0, 0.08]];
+    var g = new T.LatheGeometry(pts.map(function (q) { return new T.Vector2(q[0], q[1]); }), 32);
+    return g;
+  }
+  function noise(g, w, h, n, a, light) {
+    for (var i = 0; i < n; i++) {
+      g.fillStyle = (light && Math.random() < 0.5 ? 'rgba(255,255,255,' : 'rgba(0,0,0,') + (Math.random() * a) + ')';
+      g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+    }
+  }
+  /* พื้นผิวแผ่นกระดานวาดเองตามธีม แล้วพิมพ์ทางเดิน แถบเตือน ตราวง และหมุดยึดทับลงไป ภาษาเดียวกับมุมมอง SVG */
+  function surfaceTex(kind, w, h, cz) {
+    var big = (root.innerWidth || 1024) >= 700, PX = (big ? 2048 : 1280) / Math.max(w, h);
+    var cw = Math.round(w * PX), ch = Math.round(h * PX);
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var g = c.getContext('2d'), base = cssv('--wood', '#5A3E22'), i, x, y;
+    g.fillStyle = base; g.fillRect(0, 0, cw, ch);
+    if (kind === 'wood') {
+      var pw = cw / Math.max(4, Math.round(w / 2.2));
+      for (x = 0; x < cw; x += pw) {
+        g.fillStyle = 'rgba(' + (Math.random() < 0.5 ? '255,220,170,' : '0,0,0,') + (Math.random() * 0.07) + ')'; g.fillRect(x, 0, pw, ch);
+        for (i = 0; i < 26; i++) {
+          var gx = x + Math.random() * pw;
+          g.strokeStyle = 'rgba(30,15,0,' + (0.05 + Math.random() * 0.12) + ')'; g.lineWidth = 0.6 + Math.random() * 2;
+          g.beginPath(); g.moveTo(gx, 0);
+          for (y = 0; y <= ch; y += 40) g.lineTo(gx + Math.sin(y / 120 + i) * 4, y);
+          g.stroke();
+        }
+        g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x, 0, 2, ch);
+      }
+    } else if (kind === 'steel') {
+      for (y = 0; y < ch; y += 2) { g.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.05) + ')'; g.fillRect(0, y, cw, 1); }
+      var st = 46;
+      g.fillStyle = 'rgba(255,255,255,.045)';
+      for (y = 0; y < ch; y += st) for (x = (y / st % 2) * st / 2; x < cw; x += st) {
+        g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillRect(-11, -3, 22, 6); g.restore();
+      }
+    } else if (kind === 'jungle') {
+      var cams = ['rgba(70,95,50,.55)', 'rgba(25,35,18,.5)', 'rgba(95,110,60,.35)'];
+      for (i = 0; i < 90; i++) {
+        g.fillStyle = cams[i % 3]; g.beginPath();
+        var bx = Math.random() * cw, by = Math.random() * ch, br = 30 + Math.random() * 90;
+        for (var k = 0; k < 9; k++) { var a = k / 9 * Math.PI * 2, rr = br * (0.6 + Math.random() * 0.5); g.lineTo(bx + Math.cos(a) * rr, by + Math.sin(a) * rr * 0.7); }
+        g.fill();
+      }
+      noise(g, cw, ch, 9000, 0.12, true);
+    } else if (kind === 'slate') {
+      noise(g, cw, ch, 26000, 0.14, true);
+      for (i = 0; i < 14; i++) {
+        g.strokeStyle = 'rgba(255,255,255,' + (0.03 + Math.random() * 0.04) + ')'; g.lineWidth = 1 + Math.random() * 2;
+        g.beginPath(); x = Math.random() * cw; y = Math.random() * ch; g.moveTo(x, y);
+        for (var s2 = 0; s2 < 12; s2++) { x += (Math.random() - 0.3) * 90; y += (Math.random() - 0.5) * 60; g.lineTo(x, y); }
+        g.stroke();
+      }
+    } else if (kind === 'paper') {
+      noise(g, cw, ch, 8000, 0.05, false);
+      var gs = PX * 0.5;
+      g.strokeStyle = 'rgba(70,110,140,.14)'; g.lineWidth = 1;
+      for (x = 0; x < cw; x += gs) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, ch); g.stroke(); }
+      for (y = 0; y < ch; y += gs) { g.beginPath(); g.moveTo(0, y); g.lineTo(cw, y); g.stroke(); }
+      g.strokeStyle = 'rgba(140,100,50,.18)'; g.lineWidth = 1.5;
+      for (i = 0; i < 4; i++) {
+        var hx = Math.random() * cw, hy = Math.random() * ch;
+        for (var ring = 1; ring < 7; ring++) {
+          g.beginPath();
+          for (var q = 0; q <= 40; q++) { var aa = q / 40 * Math.PI * 2, r2 = ring * 26 * (1 + 0.18 * Math.sin(aa * 3 + i)); g.lineTo(hx + Math.cos(aa) * r2, hy + Math.sin(aa) * r2 * 0.8); }
+          g.stroke();
+        }
+      }
+    }
+    /* แสงนวลกลางกระดาน */
+    var gl = g.createRadialGradient(cw * 0.45, ch * 0.4, 10, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.7);
+    gl.addColorStop(0, cssv('--glow', 'rgba(255,214,140,.10)')); gl.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = gl; g.fillRect(0, 0, cw, ch);
+
+    /* พิกัดผัง (px ของ Geom) -> พิกเซลบนผ้าใบ */
+    var bb = bounds(), off = 0.25 * SC;
+    function cx(px) { return (px - bb.x0 - off) / SC * PX; }
+    function cy(py) { return (py - bb.y0 - off) / SC * PX; }
+    var k2 = PX / SC;
+    if (S.rules.shape !== 'snake') {
+      var inner = 1e9;
+      L.pts.forEach(function (p) { inner = Math.min(inner, Math.hypot(p.x - L.W / 2, p.y - L.H / 2)); });
+      var er = Math.max(30, inner - L.tileR * 2.4) * k2, ox = cx(L.W / 2), oy = cy(L.H / 2);
+      g.strokeStyle = cssv('--road-line', 'rgba(242,231,210,.16)'); g.lineWidth = 2.2 * k2;
+      g.beginPath(); g.arc(ox, oy, er, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(ox, oy, er * 0.32, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([3 * k2, 9 * k2]); g.beginPath(); g.arc(ox, oy, er * 0.86, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      for (i = 0; i < 16; i++) {
+        var an = i * Math.PI / 8, r0 = er * (i % 4 ? 0.92 : 0.6);
+        g.beginPath(); g.moveTo(ox + Math.cos(an) * r0, oy + Math.sin(an) * r0); g.lineTo(ox + Math.cos(an) * er, oy + Math.sin(an) * er); g.stroke();
+      }
+    }
+    /* ทางเดินที่พิมพ์ไว้ใต้ช่อง */
+    g.strokeStyle = cssv('--road', 'rgba(20,10,2,.28)'); g.lineWidth = L.tileR * 2.7 * k2; g.lineJoin = 'round';
+    g.beginPath(); L.samples.forEach(function (p, j) { if (j) g.lineTo(cx(p.x), cy(p.y)); else g.moveTo(cx(p.x), cy(p.y)); }); g.closePath(); g.stroke();
+    /* แถบเตือนลายทางรอบขอบ */
+    var inset = 0.22 * PX, bw = 0.14 * PX;
+    g.save(); g.beginPath(); g.rect(inset, inset, cw - inset * 2, ch - inset * 2); g.rect(inset + bw, inset + bw, cw - (inset + bw) * 2, ch - (inset + bw) * 2); g.clip('evenodd');
+    g.fillStyle = cssv('--hz-b', '#1F1409'); g.fillRect(0, 0, cw, ch);
+    g.fillStyle = cssv('--hz-a', '#D8A72B');
+    var sp = bw * 1.6;
+    for (x = -ch; x < cw + ch; x += sp * 2) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + sp, 0); g.lineTo(x + sp + ch, ch); g.lineTo(x + ch, ch); g.fill(); }
+    g.restore();
+    g.globalAlpha = 0.75;
+    [[inset + bw / 2, inset + bw / 2], [cw - inset - bw / 2, inset + bw / 2], [inset + bw / 2, ch - inset - bw / 2], [cw - inset - bw / 2, ch - inset - bw / 2]].forEach(function (q) {
+      g.fillStyle = cssv('--rail', '#9AA3AB'); g.beginPath(); g.arc(q[0], q[1], bw * 0.42, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 2; g.stroke();
+    });
+    g.globalAlpha = 1;
+    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8;
+    return t;
+  }
+  /* บ้านของผู้เล่น: ฐานหกเหลี่ยม เสาธง และธงสีประจำตัวที่โบกเบา ๆ พร้อมป้ายชื่อมีพื้นหลังอ่านง่าย */
+  function makeHouse(pl, id, hp) {
+    var c3 = col(ctx.colOf(pl)), house = new T.Group();
+    var dark = new T.MeshStandardMaterial({ color: col(cssv('--mat-edge', '#2A1B0E')), roughness: 0.6, metalness: 0.2 });
+    var colM = new T.MeshStandardMaterial({ color: c3, roughness: 0.45, emissive: c3, emissiveIntensity: 0.12 });
+    var base = new T.Mesh(new T.CylinderGeometry(0.34, 0.4, 0.16, 6), dark); base.position.y = 0.08; base.castShadow = true; base.receiveShadow = true;
+    var band = new T.Mesh(new T.CylinderGeometry(0.3, 0.34, 0.07, 6), colM); band.position.y = 0.195; band.castShadow = true;
+    var pole = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 1.0, 8), new T.MeshStandardMaterial({ color: col(cssv('--rail', '#9AA3AB')), metalness: 0.7, roughness: 0.3 }));
+    pole.position.y = 0.72; pole.castShadow = true;
+    var knob = new T.Mesh(new T.SphereGeometry(0.045, 12, 8), new T.MeshStandardMaterial({ color: col(cssv('--brass', '#D8A72B')), metalness: 0.8, roughness: 0.3 }));
+    knob.position.y = 1.23;
+    var fg = new T.PlaneGeometry(0.5, 0.3, 8, 1); fg.translate(0.25, 0, 0);
+    var flag = new T.Mesh(fg, new T.MeshStandardMaterial({ color: c3, side: T.DoubleSide, roughness: 0.6 }));
+    flag.position.y = 1.04; flag.castShadow = true; flag.userData.wave = Math.random() * 6;
+    var label = sprite(labelTex(String(ctx.name(id)).slice(0, 14), ctx.colOf(pl)), 2.6, 0.57);
+    label.position.y = 1.62;
+    house.add(base, band, pole, knob, flag, label); house.position.set(hp.x, -0.05, hp.z);
+    house.userData.flag = flag;
+    return house;
+  }
+  function labelTex(text, color) {
+    var c = document.createElement('canvas'); c.width = 512; c.height = 112;
+    var g = c.getContext('2d');
+    g.font = '600 64px "IBM Plex Sans Thai", system-ui, sans-serif';
+    var tw = Math.min(480, g.measureText(text).width + 56), x = (512 - tw) / 2;
+    g.fillStyle = 'rgba(12,9,6,.72)';
+    g.beginPath(); g.moveTo(x + 40, 12); g.lineTo(x + tw - 40, 12); g.arc(x + tw - 44, 56, 44, -Math.PI / 2, Math.PI / 2); g.lineTo(x + 44, 100); g.arc(x + 44, 56, 44, Math.PI / 2, Math.PI * 1.5); g.fill();
+    g.fillStyle = color; g.beginPath(); g.arc(x + 34, 56, 11, 0, Math.PI * 2); g.fill();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F6EEDD';
+    g.fillText(text, 256 + 10, 60);
+    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
+  }
+  /* ลูกเต๋าขอบมน: ดันจุดยอดของกล่องที่แบ่งละเอียดให้โค้งที่มุม */
+  function roundBox(s, r, seg) {
+    var g = new T.BoxGeometry(s, s, s, seg, seg, seg), pos = g.attributes.position, v = new T.Vector3(), inner = s / 2 - r;
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      var c = new T.Vector3(Math.max(-inner, Math.min(inner, v.x)), Math.max(-inner, Math.min(inner, v.y)), Math.max(-inner, Math.min(inner, v.z)));
+      var d = v.clone().sub(c); if (d.lengthSq() > 0) d.normalize().multiplyScalar(r);
+      v.copy(c).add(d); pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+
   /* ---------- สร้างกระดาน ---------- */
   function build(c) {
     ctx = c; S = c.S;
@@ -2750,21 +2975,28 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     disposeTree(boardG); disposeTree(dynG); disposeTree(tokG); disposeTree(pickG); disposeTree(fxG);
     tokens = {}; pickHits = []; anims = []; dynSig = ''; pickSig = '';
 
-    var bg = cssv('--wood-dark', '#1F1409');
-    scene.background = col(bg);
-    scene.fog = new T.Fog(col(bg), 45, 95);
+    /* v6.2: กระดานลอยอยู่บนพื้นหลังไล่สีของธีม ไม่มีโต๊ะไม้ไม่รู้จบอีกแล้ว เงานุ่มใต้แผ่นบอกว่ามันวางอยู่ */
+    var kind = cssv('--b3-kind', 'wood');
+    scene.background = bgTex(cssv('--b3-bg1', '#4A3218'), cssv('--b3-bg2', '#140C05'));
+    scene.fog = null;
+    hemi.color.set(kind === 'paper' ? 0xffffff : 0xffeedd);
+    hemi.groundColor = col(cssv('--b3-bg2', '#140C05'));
+    hemi.intensity = kind === 'paper' ? 0.75 : 0.62;
 
-    var table = new T.Mesh(new T.PlaneGeometry(160, 160),
-      new T.MeshStandardMaterial({ map: woodTex(cssv('--wood-dark', '#1F1409'), 512, 512, [9, 9]), roughness: 0.9 }));
-    table.rotation.x = -Math.PI / 2; table.position.y = -0.4; table.receiveShadow = true; boardG.add(table);
+    var bb = bounds();
+    var sw = bb.w, sh = bb.h, cz = bb.cz;
+    var blob = new T.Mesh(new T.PlaneGeometry(sw * 1.5, sh * 1.5), new T.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: kind === 'paper' ? 0.45 : 0.8 }));
+    blob.rotation.x = -Math.PI / 2; blob.position.set(bb.cx, -0.72, cz); boardG.add(blob);
 
-    var sw = L.W / SC + 1.4, sh = L.H / SC + 1.4;
-    var slab = new T.Mesh(new T.BoxGeometry(sw, 0.5, sh),
-      new T.MeshStandardMaterial({ map: woodTex(cssv('--wood', '#5A3E22'), 1024, 512), roughness: 0.75 }));
-    slab.position.y = -0.3; slab.receiveShadow = true; slab.castShadow = true; boardG.add(slab);
-    var trim = new T.Mesh(new T.BoxGeometry(sw + 0.24, 0.32, sh + 0.24),
-      new T.MeshStandardMaterial({ color: col(cssv('--outline', '#1F1409')), roughness: 0.6 }));
-    trim.position.y = -0.4; boardG.add(trim);
+    var isMetal = kind === 'steel';
+    var frameM = new T.MeshStandardMaterial({ color: col(cssv('--mat-edge', '#2A1A0B')), roughness: isMetal ? 0.4 : 0.62, metalness: isMetal ? 0.55 : 0.05 });
+    if (kind === 'wood') { frameM.map = woodTex('#7A5532', 512, 256, [2, 1]); frameM.color = col(cssv('--mat-edge', '#2A1A0B')).lerp(new T.Color(1, 1, 1), 0.55); }
+    var frame = new T.Mesh(roundSlab(sw, sh, 0.55, 0.45), frameM);
+    frame.position.set(bb.cx, -0.6, cz); frame.castShadow = true; frame.receiveShadow = true; boardG.add(frame);
+
+    var face = new T.Mesh(new T.PlaneGeometry(sw - 0.5, sh - 0.5), new T.MeshStandardMaterial({
+      map: surfaceTex(kind, sw - 0.5, sh - 0.5, cz), roughness: isMetal ? 0.5 : (kind === 'paper' ? 0.95 : 0.82), metalness: isMetal ? 0.35 : 0 }));
+    face.rotation.x = -Math.PI / 2; face.position.set(bb.cx, -0.045, cz); face.receiveShadow = true; boardG.add(face);
 
     /* รางสองเส้นตามเส้นทางจริง */
     var railM = new T.MeshStandardMaterial({ color: col(cssv('--rail', '#9AA3AB')), metalness: 0.7, roughness: 0.35 });
@@ -2777,7 +3009,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     });
 
     /* ช่อง: แผ่นกลมนูน เลขช่องพิมพ์ลงบนหน้าช่อง */
-    var tg = new T.CylinderGeometry(tileR * 0.86, tileR * 0.92, 0.16, 28);
+    var tg = tileGeo();
     var tileCol = cssv('--tile', '#523A1E'), lineCol = cssv('--tile-line', '#8A6B41');
     var tm = new T.MeshStandardMaterial({ color: col(tileCol), roughness: 0.7 });
     var rimG = new T.TorusGeometry(tileR * 0.86, 0.025, 6, 28);
@@ -2792,7 +3024,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
       t.userData.tile = i; boardG.add(t);
       var r = new T.Mesh(rimG, rimM); r.rotation.x = Math.PI / 2; r.position.set(p.x, 0.115, p.z); boardG.add(r);
       if (showAll || i % 6 === 0 || S.startTiles.indexOf(i) >= 0) {
-        var nm = new T.Mesh(numG, new T.MeshBasicMaterial({ map: textTex(String(i), { size: 54, fg: cssv('--ink-3', '#9A8460') }), transparent: true, depthWrite: false }));
+        var nm = new T.Mesh(numG, new T.MeshBasicMaterial({ map: textTex(String(i), { size: 54, fg: cssv('--ink-2', '#C6B08B') }), transparent: true, depthWrite: false }));
         nm.rotation.x = -Math.PI / 2; nm.position.set(p.x, 0.116, p.z); boardG.add(nm);
       }
     }
@@ -2804,15 +3036,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
         new T.MeshStandardMaterial({ color: c3, emissive: c3, emissiveIntensity: 0.35, roughness: 0.4 }));
       var p = tilePos(tile); ring.rotation.x = Math.PI / 2; ring.position.set(p.x, 0.13, p.z); boardG.add(ring);
       var hp = tilePos(tile, L.tileR * 2.4);
-      var house = new T.Group();
-      var body = new T.Mesh(new T.BoxGeometry(0.5, 0.42, 0.5), new T.MeshStandardMaterial({ color: c3, roughness: 0.55 }));
-      body.position.y = 0.21; body.castShadow = true;
-      var roof = new T.Mesh(new T.ConeGeometry(0.46, 0.34, 4), new T.MeshStandardMaterial({ color: col(cssv('--outline', '#2A1B0E')), roughness: 0.8 }));
-      roof.position.y = 0.59; roof.rotation.y = Math.PI / 4; roof.castShadow = true;
-      var label = sprite(textTex(String(ctx.name(id)).slice(0, 14), { w: 512, h: 112, size: 68, font: '"IBM Plex Sans Thai", system-ui, sans-serif', fg: ctx.colOf(pl), stroke: 'rgba(15,10,5,.9)', strokeW: 12 }), 2.3, 0.5);
-      label.position.y = 1.15;
-      house.add(body, roof, label); house.position.set(hp.x, -0.05, hp.z);
-      boardG.add(house);
+      boardG.add(makeHouse(pl, id, hp));
     });
 
     fitCamera(camMode);
@@ -3071,7 +3295,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
   }
   function buildDice() {
     var mats = FACES.map(function (v) { return new T.MeshStandardMaterial({ map: dieFace(v), roughness: 0.45 }); });
-    var geo = new T.BoxGeometry(0.62, 0.62, 0.62);
+    var geo = roundBox(0.62, 0.09, 6);
     dice = [0, 1].map(function () { var d = new T.Mesh(geo, mats); d.castShadow = true; scene.add(d); return d; });
   }
   function topQuat(v, yaw) {
@@ -3083,7 +3307,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
   function diceHome() {
     if (S.rules.shape === 'snake') {
       var z = L.H / SC / 2 + 1.05;
-      return [new T.Vector3(-0.5, -0.09, z), new T.Vector3(0.5, -0.09, z + 0.12)];
+      return [new T.Vector3(-0.5, 0.26, z), new T.Vector3(0.5, 0.26, z + 0.12)];
     }
     return [new T.Vector3(-0.5, 0.26, 0.3), new T.Vector3(0.5, 0.26, 0.5)];
   }
@@ -3132,20 +3356,37 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     var pts = [], step = Math.max(1, Math.floor(L.pts.length / 48));
     function add(v, hgt) { pts.push(new T.Vector3(v.x, 0, v.z)); pts.push(new T.Vector3(v.x, hgt, v.z)); }
     for (var i = 0; i < L.pts.length; i += step) add(tilePos(i), 1.0);
-    S.startTiles.forEach(function (tile) { add(tilePos(tile, L.tileR * 2.4), 1.35); });
+    S.startTiles.forEach(function (tile) { add(tilePos(tile, L.tileR * 2.4), 1.75); });
     diceHome().forEach(function (v) { add(v, 0.5); });
+    /* v6.2 มุมของแผ่นกระดานควรอยู่ในจอด้วย แต่ยอมให้ชิดขอบจอได้มากกว่าของสำคัญ */
+    var loose = [], bb = bounds(), hw = bb.w / 2 + 0.1, hh = bb.h / 2 + 0.1;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { loose.push(new T.Vector3(bb.cx + q[0] * hw, -0.1, bb.cz + q[1] * hh)); });
     var d0 = DIRS[camMode] || DIRS.tilt, dir = new T.Vector3(d0[0], d0[1], d0[2]);
     if (camera.aspect < 1.05) { dir.applyAxisAngle(new T.Vector3(0, 1, 0), Math.PI / 2); if (camMode !== 'top') dir.y *= 1.45; }
     dir.normalize();
     var target = new T.Vector3();
     function fits(d) {
       camera.position.copy(dir).multiplyScalar(d).add(target); camera.lookAt(target); camera.updateMatrixWorld();
-      return pts.every(function (p) { var q = p.clone().project(camera); return Math.abs(q.x) < 0.93 && q.y < 0.9 && q.y > -0.92; });
+      return pts.every(function (p) { var q = p.clone().project(camera); return Math.abs(q.x) < 0.93 && q.y < 0.9 && q.y > -0.92; }) &&
+        (camera.aspect < 1.05 || loose.every(function (p) { var q = p.clone().project(camera); return Math.abs(q.x) < 1.04 && q.y < 1.0 && q.y > -0.985; }));
     }
     function best() { var lo = 3, hi = 120; for (var i = 0; i < 26; i++) { var mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; } return hi; }
-    var flat = new T.Vector3(dir.x, 0, dir.z), bestD = 1e9, bestT = new T.Vector3();
+    var flat = new T.Vector3(dir.x, 0, dir.z), bestD = 1e9, bestD2 = 0, bestT = new T.Vector3();
     if (flat.lengthSq() > 1e-6) flat.normalize();
-    for (var k = -3; k <= 3; k += 0.25) { target.copy(flat).multiplyScalar(k); var d = best(); if (d < bestD) { bestD = d; bestT.copy(target); } }
+    var cands = [];
+    for (var k = -3; k <= 3; k += 0.25) { target.copy(flat).multiplyScalar(k); var d = best(); cands.push({ d: d, t: target.clone() }); if (d < bestD) { bestD = d; bestT.copy(target); } }
+    /* v6.2 ระยะใกล้สุดมักได้หลายจุดเล็ง (กระดานติดขอบซ้ายขวาก่อน) เลือกจุดที่ของบนกระดานอยู่กลางจอแนวตั้งที่สุด
+       จะได้ไม่เหลือแถบว่างด้านล่าง */
+    var bestBal = 1e9;
+    cands.forEach(function (c) {
+      if (c.d > bestD * 1.04) return;
+      camera.position.copy(dir).multiplyScalar(c.d).add(c.t); camera.lookAt(c.t); camera.updateMatrixWorld();
+      var lo = 1e9, hi = -1e9;
+      pts.concat(loose).forEach(function (p) { var q = p.clone().project(camera); lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); });
+      var bal = Math.abs(Math.max(-1, lo) + Math.min(1, hi)) + (c.d - bestD) / bestD * 0.5;
+      if (bal < bestBal) { bestBal = bal; bestD2 = c.d; bestT.copy(c.t); }
+    });
+    if (bestD2) bestD = bestD2;
     camera.position.copy(dir).multiplyScalar(bestD).add(bestT);
     controls.target.copy(bestT);
     controls.update();
@@ -3173,6 +3414,7 @@ footer{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.
     if (!host || !host.offsetParent || document.hidden) return;
     if (host.clientWidth !== lastW || host.clientHeight !== lastH) resize();
     var blink = (Math.sin(now / 260) + 1) / 2;
+    boardG.children.forEach(function (o) { var f = o.userData.flag; if (f) f.rotation.y = Math.sin(now / 700 + f.userData.wave) * 0.25; });
     dynG.traverse(function (o) { if (o.userData.blink) o.material.color.setRGB(0.55 + blink * 0.45, 0.2 + blink * 0.12, 0.15); });
     pickG.children.forEach(function (o) { if (o.userData.pulse) o.scale.setScalar(1 + blink * 0.08); });
     var yaw = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
@@ -4150,7 +4392,7 @@ function netPush(){
   Net.broadcast(S);
 }
 
-var VERSION='6.1.0';        /* เลขเวอร์ชัน ใช้ยืนยันว่ากำลังเปิดไฟล์ตัวไหนอยู่ */
+var VERSION='6.2.0';        /* เลขเวอร์ชัน ใช้ยืนยันว่ากำลังเปิดไฟล์ตัวไหนอยู่ */
 
 /* ตัวช่วยกลางสำหรับสลับหน้า ทุกจุดที่เคยเขียน classList ของ #setup กับ #game ตรง ๆ
    เปลี่ยนมาเรียกอันนี้แทน จะได้ไม่มีจุดไหนลืมอัปเดตคลาสของ body ที่คุมการโชว์ปุ่มเริ่มใหม่ */
@@ -4892,11 +5134,73 @@ function drawTrack(svg){
   svg.appendChild(g);
 }
 
+
+/* v6.2 แผ่นกระดานใต้ช่อง: กรอบ แถบเตือนลายทาง ทางเดินที่พิมพ์ไว้ และตราวงเข็มทิศกลางกระดาน
+   ทั้งหมดอยู่ในชั้นระนาบ จึงเอียงไปพร้อมกระดานในมุมมองเอียง สีมาจากตัวแปรของธีมทั้งหมด */
+function boardDefs(svg){
+  var d=el('defs',{});
+  var hz=el('pattern',{id:'hzPat',width:14,height:14,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+  hz.appendChild(el('rect',{width:14,height:14,'class':'hzb'}));
+  hz.appendChild(el('rect',{width:7,height:14,'class':'hza'}));
+  d.appendChild(hz);
+  var hi=el('radialGradient',{id:'tileHi',cx:'38%',cy:'30%',r:'75%'});
+  [['0%','#fff','.22'],['55%','#fff','0'],['100%','#000','.30']].forEach(function(q){
+    hi.appendChild(el('stop',{offset:q[0],'stop-color':q[1],'stop-opacity':q[2]}));
+  });
+  d.appendChild(hi);
+  var gl=el('radialGradient',{id:'matGlow',cx:'42%',cy:'36%',r:'70%'});
+  gl.appendChild(el('stop',{offset:'0%','class':'glow0'}));
+  gl.appendChild(el('stop',{offset:'100%','class':'glow1'}));
+  d.appendChild(gl);
+  svg.appendChild(d);
+}
+function drawMat(plane,pad){
+  var L=geo.L, R=geo.tileR;
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  L.pts.forEach(function(p){ x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); });
+  var m=R*1.9+26;
+  var lim=Math.max(R,pad-10);
+  x0=Math.max(-lim,x0-m); y0=Math.max(-lim,y0-m); x1=Math.min(geo.boxW+lim,x1+m); y1=Math.min(geo.boxH+lim,y1+m);
+  var w=x1-x0, h=y1-y0, g=el('g',{'class':'mat'});
+  /* มุมมองเอียงเห็นความหนาของแผ่นกระดานด้านหน้า วาดเป็นแผ่นทึบที่เลื่อนลงมา (หารด้วยอัตราบีบให้หนาเท่ากันบนจอ) */
+  var thick=tilted()?14/TILT_K:6;
+  g.appendChild(el('rect',{x:x0+4,y:y0+thick+6,width:w-8,height:h,rx:22,'class':'matshadow'}));
+  g.appendChild(el('rect',{x:x0,y:y0+thick,width:w,height:h,rx:20,'class':'matside'}));
+  g.appendChild(el('rect',{x:x0,y:y0,width:w,height:h,rx:20,'class':'matedge'}));
+  g.appendChild(el('rect',{x:x0+8,y:y0+8,width:w-16,height:h-16,rx:14,'class':'matface'}));
+  g.appendChild(el('rect',{x:x0+8,y:y0+8,width:w-16,height:h-16,rx:14,fill:'url(#matGlow)'}));
+  g.appendChild(el('rect',{x:x0+15,y:y0+15,width:w-30,height:h-30,rx:9,'class':'hzband'}));
+  [[x0+15,y0+15],[x1-15,y0+15],[x0+15,y1-15],[x1-15,y1-15]].forEach(function(c){
+    g.appendChild(el('circle',{cx:c[0],cy:c[1],r:5.5,'class':'rivet'}));
+  });
+  if(S.rules.shape!=='snake'){
+    /* ตราวงกลางกระดาน วางใต้ลูกเต๋าพอดี ขนาดตามที่ว่างด้านในราง */
+    var inner=1e9;
+    L.pts.forEach(function(p){ inner=Math.min(inner,Math.hypot(p.x-geo.cx,p.y-geo.cy)); });
+    var er=Math.max(30,inner-R*2.4);
+    var em=el('g',{'class':'emblem'});
+    em.appendChild(el('circle',{cx:geo.cx,cy:geo.cy,r:er}));
+    em.appendChild(el('circle',{cx:geo.cx,cy:geo.cy,r:er*0.86,'stroke-dasharray':'2 7'}));
+    em.appendChild(el('circle',{cx:geo.cx,cy:geo.cy,r:er*0.32}));
+    for(var k=0;k<16;k++){
+      var a=k*Math.PI/8, r0=er*(k%4?0.92:0.6);
+      em.appendChild(el('line',{x1:geo.cx+Math.cos(a)*r0,y1:geo.cy+Math.sin(a)*r0,x2:geo.cx+Math.cos(a)*er,y2:geo.cy+Math.sin(a)*er}));
+    }
+    g.appendChild(em);
+    /* ทางเดินที่พิมพ์ลงแผ่นกระดาน ช่องวางอยู่บนแถบนี้ */
+    var d='';
+    L.samples.forEach(function(p,i){ d+=(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1); });
+    g.appendChild(el('path',{d:d+'Z','class':'road','stroke-width':(R*2.7).toFixed(1)}));
+  }
+  plane.appendChild(g);
+}
+
 function buildBoard(){
   ensure3d();
   var use3d=is3d();
   $('board').classList.toggle('hidden',use3d);
   $('board3d').classList.toggle('hidden',!use3d);
+  $('board3d').classList.toggle('tall',S.rules.shape==='snake');
   $('hud').classList.toggle('nodice',use3d);
   if(use3d){
     /* ลูกเต๋าอยู่ในฉาก 3 มิติแล้ว แถบล่างเหลือแค่ชื่อกับหัวใจ */
@@ -4926,6 +5230,7 @@ function buildBoard(){
   /* ขยายความกว้างบนจอตามสัดส่วนที่เพิ่ม เพื่อให้ขนาดช่องที่เห็นจริงเท่าเดิม */
   svg.style.maxWidth=Math.round(geo.maxW*(geo.boxW+pad*2)/geo.boxW)+'px';
   svg.innerHTML='';
+  boardDefs(svg);
 
   /* ชั้นระนาบ ของที่ควรนอนราบไปกับพื้นกระดาน ถูกบีบทั้งกลุ่มด้วยการแปลงพิกัดครั้งเดียว
      ชั้นตั้งขึ้น ของที่ควรยืนตรง วาดด้วยพิกัดที่ฉายแล้วและไม่ถูกบีบ */
@@ -4934,6 +5239,7 @@ function buildBoard(){
     'translate(0,'+geo.cy.toFixed(2)+') scale(1,'+TILT_K+') translate(0,'+(-geo.cy).toFixed(2)+')');
   svg.appendChild(plane);
 
+  drawMat(plane,pad);
   drawTrack(plane);
   var tiles=el('g',{});
   var upright=el('g',{id:'upright'});
@@ -4944,7 +5250,11 @@ function buildBoard(){
     var cls='tile'+(owner>=0?' start':'')+(S.caches[i]?' cache':'');
     var c=el('circle',{cx:p.x,cy:p.y,r:geo.tileR,'class':cls,id:'tile'+i});
     if(owner>=0) c.setAttribute('stroke',colOf(S.players[owner]));
+    /* เงาใต้ช่องกับเงาสะท้อนบนหน้าช่อง ทำให้ช่องดูนูนขึ้นจากแผ่นกระดาน */
+    tiles.appendChild(el('circle',{cx:p.x,cy:p.y+2.2,r:geo.tileR,'class':'tshadow'}));
     tiles.appendChild(c);
+    if(owner>=0) tiles.appendChild(el('circle',{cx:p.x,cy:p.y,r:geo.tileR*0.78,'class':'tstart',fill:colOf(S.players[owner])}));
+    tiles.appendChild(el('circle',{cx:p.x,cy:p.y,r:geo.tileR,'class':'thi'}));
     if(owner>=0||geo.tileR>=13||i%6===0){
       var tp=pxy(i);
       var tx=el('text',{x:tp.x,y:tp.y,'class':'tnum','font-size':Math.max(7,Math.min(11,Math.round(geo.tileR*0.7)))});
